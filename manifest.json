@@ -1,20 +1,20 @@
 {
   "schema": "camarodiag-knowledge-encrypted-manifest-v1",
-  "sequence": 4,
-  "release_tag": "v0.4.0",
-  "published_at": "2026-12-11T14:23:24.418Z",
+  "sequence": 5,
+  "release_tag": "v0.5.0",
+  "published_at": "2026-12-11T14:46:00.000Z",
   "signing_key_id": "seed-01",
   "content_key_id": "586ba1f72e1a1f1e89196181bbc3eda3",
   "corpus_schema": "camarodiag-knowledge-seed-v1",
-  "corpus_revision": 4,
+  "corpus_revision": 5,
   "compression": "zstd",
   "cipher": "aes-256-gcm",
-  "nonce": "G1VQ2Ajchdn2UtjA",
-  "plaintext_size_bytes": 63336,
-  "compressed_size_bytes": 11215,
+  "nonce": "YHdyeJGiqdweMu6d",
+  "plaintext_size_bytes": 82337,
+  "compressed_size_bytes": 14584,
   "artifact": {
     "name": "knowledge.enc",
-    "size_bytes": 11231,
-    "sha256": "b821f72914ef17f38ba6a6ba0ca95f3d3dcfe8e0df3a8f1eebdadc86f53fb8cd"
+    "size_bytes": 14600,
+    "sha256": "0aee48e9fee0bb0ef40da2ff1eb63bec2c090e7475a990f1ca891f33d40198fc"
   }
 }
