@@ -1,7 +1,7 @@
 {
   "schema": "camarodiag-knowledge-encrypted-manifest-contract-v1",
   "status": "design_only_not_a_release",
-  "repository": "Hellorheaven/-CamaroDiag-Knowledge",
+  "repository": "Hellorheaven/CamaroDiag-Knowledge",
   "release_channel": "stable",
   "manifest_schema": "camarodiag-knowledge-encrypted-manifest-v1",
   "required_fields": [
