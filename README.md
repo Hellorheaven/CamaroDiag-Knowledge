@@ -19,6 +19,14 @@ Initial repository setup. No encrypted release, production key or client synchro
 
 The key service and clients are not yet implemented. Encryption protects against unauthorized readers of the public repository, not against all extraction by an authorized user running a local client.
 
+## Operation CHARM source integration
+
+[Operation CHARM](https://charm.li/) is an external workshop-manual reference provider. Its [about page](https://charm.li/about.html) describes coverage from 1982 through 2013 and an archive exceeding 700 GB. Public access and archive availability do not by themselves establish rights to redistribute the original manuals, illustrations or database.
+
+The first development-only resolver, `tools/charm-reference.mjs`, returns 15 public references for the exact 2012 Chevrolet Camaro V6-3.6L (LFX) variant: manual/diagnostic indexes, bulletins, engine, instrument cluster, network and selected DTC pages. Source status distinguishes an index from search-index evidence; neither is physical qualification. No page content, repair procedure, diagram or proprietary ECU command is copied. A missing match returns no link, not a fabricated page or another model's procedure. References may be opened explicitly by the user; no VIN, private diagnostic context or credentials are transmitted by this module.
+
+For future private knowledge preparation, review precise variant, source revision, applicability and rights before writing independent summaries; use OEM or other authorized sources for confirmation. Full source ingestion requires established rights. Do not copy the archive or scrape in bulk. All nonpublic derived knowledge remains in the controlled private preparation environment and is distributed only in signed encrypted releases. The local resolver is not yet integrated in Android, Windows or Linux runtime; it is a reference implementation for #126/#127/#128. Run its synthetic tests with `node --test tools/charm-reference.test.mjs`.
+
 ## Rights and contributions
 
 No open-source license is granted for the proprietary knowledge corpus. Rights of underlying sources, factual information, applicable law and GitHub's terms remain unaffected. A definitive custom license requires legal review. Do not submit confidential material in public issues or PRs. Contributions must use a separate reviewed intake process before encryption and publication.
