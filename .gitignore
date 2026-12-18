@@ -1,0 +1,15 @@
+/*
+!/README.md
+!/CORPUS.json
+!/.gitignore
+!/LICENSE
+!/LICENSE.md
+!/LICENSE.txt
+!/COPYING
+!/COPYING.md
+!/COPYING.txt
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/corpus-guard.yml

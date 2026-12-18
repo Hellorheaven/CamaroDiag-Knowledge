@@ -1,0 +1,34 @@
+name: Reject plaintext corpus files
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require only public metadata and encrypted release pointer
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const c=require('node:child_process'),fs=require('node:fs');
+          const allowed=new Set(['README.md','CORPUS.json','.gitignore','LICENSE','LICENSE.md','LICENSE.txt','COPYING','COPYING.md','COPYING.txt','.github/workflows/corpus-guard.yml']);
+          const entries=c.execFileSync('git',['ls-tree','-rz','HEAD']).toString('utf8').split('\0').filter(Boolean);
+          for(const row of entries){
+            const m=/^100(?:644|755) blob [a-f0-9]{40}\t([\s\S]+)$/.exec(row);
+            if(!m||!allowed.has(m[1]))throw Error('Unexpected corpus path or object type; publish encrypted assets only.');
+          }
+          const p=JSON.parse(fs.readFileSync('CORPUS.json','utf8'));
+          if(Object.keys(p).sort().join(',')!=='asset,schema,sha256,size'||p.schema!=='camarodiag-encrypted-corpus-pointer-v1'||
+             typeof p.asset!=='string'||!/^https:\/\/github\.com\/Hellorheaven\/CamaroDiag-Knowledge\/releases\/download\/encrypted-corpus-[0-9]+-[0-9]+\/corpus-snapshot\.tar$/.test(p.asset)||
+             !/^[a-f0-9]{64}$/.test(p.sha256)||!Number.isSafeInteger(p.size)||p.size<1||p.size>=2147483648)throw Error('Invalid public encrypted corpus pointer.');
+          console.log('Only allowlisted public metadata is tracked.');
+          NODE
